@@ -132,3 +132,9 @@ from beeaitch, as reported by its session.
 - Build files never go in any repo.
 - For security tooling, develop with mock data only. Do not scan, recon or test
   real targets.
+
+## Spec automation
+
+See [spec-automation.md](spec-automation.md). Planned, not built yet. It uses a
+GitHub Action to start spec writing; the Jiwar rule against Actions covers board
+moves only. It also commits specs straight to `dev`, without a feature branch.
