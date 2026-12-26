@@ -65,3 +65,22 @@ A feature branch is merged only when clean. Fixes stay on its branch.
 ## Automation
 
 No GitHub Actions for board moves. Sessions update cards and labels directly.
+
+## Project bot
+
+Each project creates its own bot, a GitHub App named after the app (for example
+`<app>-bot`), and installs it on all of the project's repos.
+
+- One GitHub App is one bot identity. One bot can cover all of a project's
+  repos. A project that wants more bots makes more apps.
+- Sessions make issues, comments, label changes and board moves as the bot, so
+  they do not show as the owner's personal account.
+- Only the owner registers and installs the app.
+- The app's private key stays outside every repo, is never committed, and is
+  kept where the project's sessions can read it.
+- Grant only what is needed: Issues and Pull requests read and write, Contents
+  read, and organization Projects read and write if the bot moves board cards.
+
+**Limit on board moves:** GitHub Apps are reported not to reach boards owned by a
+personal account, only boards owned by an organization. Check this before
+relying on the bot for card moves.
