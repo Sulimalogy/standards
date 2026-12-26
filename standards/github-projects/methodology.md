@@ -1,0 +1,67 @@
+# GitHub Projects methodology
+
+This method applies to every project.
+
+## Boards
+
+- One private board per project, named after the project.
+- Link all of the project's repos to its board.
+- No combined board across projects.
+
+## Status columns
+
+Nothing moves on its own.
+
+| Column | How a card gets there |
+| --- | --- |
+| Idea | The owner files it |
+| Spec | The owner moves it when it is ready to be specified |
+| Building | The doc session writes the spec, then moves it |
+| Review | Build sessions move it |
+| Merged | The owner merges, then it moves here |
+| Released | A release, dev → stage → main |
+
+## Versions
+
+- `Version` is a single-select field, left blank on new ideas.
+- Group the board view by `Version`.
+- The next version comes from what is in Merged: any major means a major
+  release, otherwise any minor means minor, otherwise patch.
+
+## Labels
+
+Every repo has these.
+
+- `board:idea` through `board:released` mirror the columns. Moving a card changes
+  its label, so sessions without board access can filter by label.
+- `type:major`, `type:minor`, `type:patch` go on every issue in every column.
+  The doc session labels new specs.
+
+## Issues
+
+- An idea starts as an issue in the doc repo, then goes onto the board as Idea.
+- The body holds only the technical feature or problem, with no planning notes.
+- For dictated requests, write a clear description first, then the original
+  wording cleaned up. Never transcribe literally.
+- Whether it is a feature or a bug follows how the request was worded.
+
+## Filtering
+
+- By column: `label:board:<column>`
+- By size: `label:type:<size>`
+- By release: the `Version` field
+
+## Branches
+
+| Branch | Use |
+| --- | --- |
+| `main` | Production |
+| `stage` | Staging (deployment only) |
+| `dev` | Finished, tested work only |
+| `feature/<date>-<name>` | One per feature, branched off `dev` |
+
+A feature branch is merged only when clean. Fixes stay on its branch.
+
+## Automation
+
+No GitHub Actions for board moves. Sessions update cards and labels directly.
