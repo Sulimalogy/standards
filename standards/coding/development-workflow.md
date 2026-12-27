@@ -11,6 +11,22 @@ Columns: Idea, Spec, Building, Review, Merged, Released, plus a `Version` field.
 Day-to-day board, issue and reply rules are in
 [issues-and-replies.md](../github-projects/issues-and-replies.md).
 
+## Nightly run
+
+- Projects run at night, one after another.
+- A project runs only if something changed since its last run.
+- The owner reviews afterward.
+
+## Branches
+
+| Branch | Use |
+| --- | --- |
+| `main` | Production |
+| `dev` | Finished work |
+| `feature/<date>-<feature>` | One feature, with all its platforms |
+
+There is no staging branch unless the project asks for one.
+
 ## 1. Idea
 
 An issue is filed in the project's doc repo, then goes onto the board.
@@ -23,16 +39,18 @@ records the GitHub Action trigger as planned.
 1. The doc session writes the spec. Label the issue `spec:todo` to ask for it.
 2. The spec goes in `specs/issue_NNNN_<slug>.md` in the doc repo on `dev`.
 3. The session replies on the issue with a link and labels it `spec:written`.
-4. The owner's answers go back as a comment starting with `spec:answered`. The
-   spec is updated, and the issue gets the `spec:answered` label.
-5. A spec sticks to what the issue asks. Flag at spec review any requirement the
+4. The spec lists its open questions. The owner answers them all in one round.
+5. Then, one issue at a time: add a comment starting with `spec:answered`,
+   update the spec, and add the `spec:answered` label.
+6. A spec sticks to what the issue asks. Flag at spec review any requirement the
    issue did not ask for.
 
 ## 3. Building
 
 - One persistent cloud session per project, named `<project>-Builder-Main`,
   started on the doc repo with access to all the project's repos. An hourly
-  routine runs inside it.
+  routine inside it checks for issues in Spec and builds them until none are
+  left.
 - The builder builds each Spec issue, one at a time, as one PR into `dev` on a
   branch `feature/<date>-<feature>` off `dev`.
 - A feature keeps all its platforms (iOS, Android, desktop, web) on one branch.
@@ -52,6 +70,8 @@ Known limits, as reported:
 - A cloud session builds the app (Flutter web), runs it with mock data and takes
   screenshots at web and phone sizes (see [web.md](web.md)). It does this in the
   cloud only, never on the owner's own machines or servers.
+- Screenshots are kept on a branch in the doc repo and linked from the issue and
+  the PR.
 - The screenshots go on each issue and each PR, as a table.
 - A phone-only change gets phone shots only, or each shot is labelled with the
   mode it shows.
@@ -90,16 +110,39 @@ Merging is manual. Nothing merges automatically.
 7. macOS never goes to the App Store. Build it, then install or update it
    locally.
 8. Upload to a store only on the owner's explicit ask, once per store per
-   release.
+   release. Bundle many changes into one upload. Never upload often or daily.
+
+## Where things run
+
+- Development, tests and review builds run in the cloud, never on the owner's
+  production machine.
+- Only the store release runs locally (step 7).
+- Use mock data only, never real targets.
+
+## App setup
+
+- One app ID for all platforms.
+- A single build flag (an environment define) sets the dev badge, icon and name.
+  The badge never shows on a production build.
+
+## Shared features
+
+A feature that projects share, such as notifications, is defined once in a
+shared document, and every project follows it.
+
+## Asking the owner
+
+- Decide small choices without asking.
+- Do not suggest cleanup nobody asked for.
+- Never delete branches. Before proposing any delete, list every item with its
+  last commit date.
 
 ## Hard rules
 
 - Project repos are private.
 - Build files never go in a repo.
-- `main` is production and `dev` holds tested work. One branch per feature.
 - No GitHub Actions for builds. Cloud sessions do the development work; release
   builds and uploads run locally (step 7).
-- No branch deletes.
 - Issue text describes only the technical issue.
 
 ## Open points
@@ -110,5 +153,5 @@ Merging is manual. Nothing merges automatically.
   sets the `Status` field needs to be settled.
 - The version rule does not say what a release with only fixes gets. The
   methodology says patch.
-- GitHub's API has no way to attach an image to a comment. One option is to
-  commit the screenshots to a branch and link them from the comment.
+- Linked screenshots in a private repo may show only as links, not inline. This
+  has not been checked here.
