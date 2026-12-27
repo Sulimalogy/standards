@@ -31,7 +31,7 @@ records the GitHub Action trigger as planned.
   - A branch `feature/<date>-<feature>` off `dev` in the right repo.
   - One PR into `dev` per issue. Related issues can share a PR.
   - A reply on the issue with the repo, branch, commit links and PR link.
-- The builder merges nothing. The owner merges.
+- The builder merges nothing on its own. See [Merging](#5-merging).
 
 Known limits, as reported:
 
@@ -50,11 +50,32 @@ For each PR in Review, a cloud session:
 2. Runs it with mock data.
 3. Takes screenshots at desktop web size and at small phone sizes (see
    [web.md](web.md)).
-4. Posts every screenshot in the issue and the PR.
+4. Posts every screenshot as a table in each issue and each PR.
+
+The screenshots must match the change. Show a phone-only change at phone sizes
+only, or label each shot clearly with the mode it shows.
 
 This runs in the cloud only, never on the owner's own machines or servers.
 
-## 5. Hard rules
+## 5. Merging
+
+Merging is manual. Nothing merges automatically.
+
+1. The owner finishes the review and says which PRs to merge.
+2. Only those are merged, into `dev` only, never `main`, smallest first.
+3. Stop at the first conflict and report it.
+4. Delete no branches.
+
+## 6. Review notes and spec review
+
+- Review notes and corrections go in a comment on the issue: a clear technical
+  description first, then the owner's words, dated and cleaned up.
+- The issue stays open until it is fixed.
+- A spec sticks to what the issue asks. Flag at spec review any requirement the
+  issue did not ask for, such as a connection banner for a service nobody
+  required.
+
+## 7. Hard rules
 
 - Project repos are private.
 - Build files never go in a repo.

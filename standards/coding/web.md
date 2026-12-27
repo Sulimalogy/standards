@@ -9,3 +9,8 @@ Check at:
 | Desktop web | Desktop browser width |
 | Small phone | about 375 x 812 |
 | Small phone, short | about 360 x 720 |
+
+## Review screenshots
+
+Screenshots must match the change. Show a phone-only change at phone sizes only,
+or label each shot clearly with the mode it shows.
