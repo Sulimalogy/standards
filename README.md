@@ -19,6 +19,7 @@ To copy the development workflow, read in order:
 2. [Web and responsive standard](standards/coding/web.md)
 3. [GitHub Projects methodology](standards/github-projects/methodology.md)
 4. [Spec automation](standards/github-projects/spec-automation.md) (planned)
+5. [Board, issues and replies](standards/github-projects/issues-and-replies.md)
 
 ## Using these from another session
 

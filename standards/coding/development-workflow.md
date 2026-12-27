@@ -8,6 +8,9 @@ from this one, follow this one.
 Columns: Idea, Spec, Building, Review, Merged, Released, plus a `Version` field.
 `board:*` labels on every repo mirror the columns.
 
+Day-to-day board, issue and reply rules are in
+[issues-and-replies.md](../github-projects/issues-and-replies.md).
+
 ## 1. Idea
 
 An issue is filed in the project's doc repo, then goes onto the board.
