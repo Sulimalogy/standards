@@ -1,5 +1,5 @@
 # Coding standards
 
-| File | Covers |
+| Folder | Covers |
 | --- | --- |
-| [design-patterns.md](design-patterns.md) | Notifications, file upload, images, deployment, database design (draft) |
+| [patterns/](patterns/README.md) | Design patterns, one file per topic |
