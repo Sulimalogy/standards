@@ -15,7 +15,7 @@ The shared home for standards that apply across all projects.
 
 To copy the development workflow, read in order:
 
-1. [Development workflow](standards/coding/development-workflow.md)
+1. [Development process](standards/coding/development-workflow.md), idea to release
 2. [Web and responsive standard](standards/coding/web.md)
 3. [GitHub Projects methodology](standards/github-projects/methodology.md)
 4. [Spec automation](standards/github-projects/spec-automation.md) (planned)
