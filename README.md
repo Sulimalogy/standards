@@ -8,9 +8,17 @@ The shared home for standards that apply across all projects.
 | --- | --- |
 | `standards/general/` | Standards that apply to all work |
 | `standards/coding/` | Coding standards |
+| `standards/github-projects/` | Boards, labels, issues and spec automation |
 | `standards/projects/` | Where a single project differs from the shared standards |
 
-No standards have been written yet.
+## Start here
+
+To copy the development workflow, read in order:
+
+1. [Development workflow](standards/coding/development-workflow.md)
+2. [Web and responsive standard](standards/coding/web.md)
+3. [GitHub Projects methodology](standards/github-projects/methodology.md)
+4. [Spec automation](standards/github-projects/spec-automation.md) (planned)
 
 ## Using these from another session
 
