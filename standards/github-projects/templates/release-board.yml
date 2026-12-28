@@ -1,0 +1,88 @@
+# TEMPLATE. Copy to .github/workflows/ on the repo's default branch and replace every <...>.
+# Add it to a repo only when the owner asks.
+name: Release board
+
+# When a release tag (v*) is pushed, find the pull requests merged between the previous v* tag and this one,
+# find the issues they close (any repository), and mark those issues released: add board:released and remove
+# the other board:* label. The Board sync workflow then moves the card to Released.
+# Issues are found from the pull request's closing references and from "Closes/Fixes/Resolves #N" or
+# "owner/repo#N" text in the pull request title and body. Only merged pull requests count. A pull request that names no issue yields nothing.
+# Manual run: give a tag; dry_run (default true) only lists what would change.
+# Needs the repository secret BOARD_TOKEN. A tag push runs the copy in the tagged commit, so that commit must contain
+# this file; a manual run needs it on the default branch.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to process (for example v1.1.0+13)
+        required: true
+      dry_run:
+        description: Only list what would change
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  release-board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: release-board
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.BOARD_TOKEN }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - name: Mark released issues
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then echo "BOARD_TOKEN is not set for this repository"; exit 1; fi
+          git fetch --tags --force -q
+          prev=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true)
+          if [ -n "$prev" ]; then range="$prev..$TAG"; else range="$TAG"; fi
+          echo "Release $TAG, range $range"
+
+          prs=$(for sha in $(git rev-list "$range"); do
+                  gh api "repos/$REPO/commits/$sha/pulls" --jq '.[] | select(.merged_at != null) | .number' 2>/dev/null || true
+                done | sort -un)
+          echo "Pull requests in range: $(echo $prs | tr '\n' ' ')"
+
+          issues=""
+          for pr in $prs; do
+            closing=$(gh api graphql -F n="$pr" -f o="${REPO%/*}" -f r="${REPO#*/}" -f query='
+              query($o: String!, $r: String!, $n: Int!) {
+                repository(owner: $o, name: $r) { pullRequest(number: $n) {
+                  title body
+                  closingIssuesReferences(first: 50) { nodes { number repository { nameWithOwner } } } } }
+              }')
+            issues+=$'\n'$(jq -r '.data.repository.pullRequest.closingIssuesReferences.nodes[] | "\(.repository.nameWithOwner)#\(.number)"' <<<"$closing")
+            text=$(jq -r '.data.repository.pullRequest | "\(.title)\n\(.body // "")"' <<<"$closing")
+            issues+=$'\n'$(grep -oiE '(close[sd]?|fix(e[sd])?|resolve[sd]?)[: ]+([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)?#[0-9]+' <<<"$text" |
+              sed -E 's/^[A-Za-z]+[: ]+//' | awk -v repo="$REPO" '{ if ($0 ~ /^#/) print repo $0; else print $0 }' || true)
+          done
+          issues=$(echo "$issues" | sed '/^$/d' | sort -u)
+          if [ -z "$issues" ]; then echo "No linked issues found; nothing to mark released."; exit 0; fi
+
+          for ref in $issues; do
+            r="${ref%#*}"; n="${ref#*#}"
+            old=$(gh issue view "$n" -R "$r" --json labels --jq '[.labels[].name | select(startswith("board:") and . != "board:released")] | join(",")' 2>/dev/null || echo "?")
+            echo "$ref: release -> remove [$old]"
+            if [ "$DRY_RUN" = "true" ]; then continue; fi
+            gh issue edit "$n" -R "$r" --add-label board:released >/dev/null 2>&1 || { echo "  could not label $ref"; continue; }
+            for l in ${old//,/ }; do
+              [ "$l" = "?" ] || gh issue edit "$n" -R "$r" --remove-label "$l" >/dev/null 2>&1 || true
+            done
+          done
+          echo "Done"

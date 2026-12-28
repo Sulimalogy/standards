@@ -135,6 +135,7 @@ from beeaitch, as reported by its session.
 
 ## Spec automation
 
-See [spec-automation.md](spec-automation.md). Planned, not built yet. It uses a
-GitHub Action to start spec writing; the Jiwar rule against Actions covers board
-moves only. It also commits specs straight to `dev`, without a feature branch.
+See [spec-automation.md](spec-automation.md) and [setup.md](setup.md). beeaitch
+uses GitHub Actions to write specs and to move cards from labels. This differs
+from the Jiwar rule above against Actions for board moves. Specs are committed
+straight to `dev`, without a feature branch.

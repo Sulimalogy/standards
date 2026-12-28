@@ -1,0 +1,137 @@
+# TEMPLATE. Copy to .github/workflows/ on the repo's default branch and replace every <...>.
+# Add it to a repo only when the owner asks.
+name: Board sync
+
+# Keeps the Status column of user project <owner> #<project-number> in step with the board:* labels.
+# - An issue or pull request gets a label starting with "board:": its card moves to the matching column
+#   (board:idea = Idea, board:spec = Spec, board:building = Building, board:review = Review,
+#   board:merged = Merged, board:released = Released). The card is added to the project first if missing.
+# - Manual run (workflow_dispatch): goes through every open issue and pull request in this repository and
+#   sets its column from its current board:* label (the most advanced one if several).
+# For issues it also sets the issue's own status (the dropdown at the top of an issue):
+# Idea = Backlog, Spec = Todo, Building = In progress, Review = In review. Merged and Released are left
+# alone for now, because the Done status closes the issue. "Not planned" and "Duplicate" are never changed.
+# The project and the Status option ids are read at run time. Needs the repository secret BOARD_TOKEN.
+# Note: GitHub reads issue-triggered workflows from the repository's default branch.
+
+on:
+  issues:
+    types: [labeled]
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.label.name, 'board:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: board-sync-${{ github.event.issue.number || github.event.pull_request.number || 'manual' }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.BOARD_TOKEN }}
+      OWNER: <owner>
+      PROJECT_NUMBER: "<project-number>"
+      REPO: ${{ github.repository }}
+      EVENT_NAME: ${{ github.event_name }}
+      LABEL: ${{ github.event.label.name }}
+      NODE_ID: ${{ github.event.issue.node_id || github.event.pull_request.node_id }}
+    steps:
+      - name: Set the board column
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then echo "BOARD_TOKEN is not set for this repository"; exit 1; fi
+
+          meta=$(gh api graphql -F n="$PROJECT_NUMBER" -f o="$OWNER" -f query='
+            query($o: String!, $n: Int!) {
+              user(login: $o) { projectV2(number: $n) { id field(name: "Status") {
+                ... on ProjectV2SingleSelectField { id options { id name } } } } }
+            }')
+          project_id=$(jq -r '.data.user.projectV2.id' <<<"$meta")
+          field_id=$(jq -r '.data.user.projectV2.field.id' <<<"$meta")
+
+          column_for() {
+            case "$1" in
+              board:idea) echo Idea ;;
+              board:spec) echo Spec ;;
+              board:building) echo Building ;;
+              board:review) echo Review ;;
+              board:merged) echo Merged ;;
+              board:released) echo Released ;;
+              *) echo "" ;;
+            esac
+          }
+
+          set_column() {
+            local node="$1" column="$2" option item
+            option=$(jq -r --arg c "$column" '.data.user.projectV2.field.options[] | select(.name == $c) | .id' <<<"$meta")
+            if [ -z "$option" ]; then echo "No Status column named $column on the project"; return 1; fi
+            item=$(gh api graphql -f p="$project_id" -f c="$node" -f query='
+              mutation($p: ID!, $c: ID!) { addProjectV2ItemById(input: {projectId: $p, contentId: $c}) { item { id } } }' \
+              --jq '.data.addProjectV2ItemById.item.id')
+            gh api graphql -f p="$project_id" -f i="$item" -f f="$field_id" -f o="$option" -f query='
+              mutation($p: ID!, $i: ID!, $f: ID!, $o: String!) {
+                updateProjectV2ItemFieldValue(input: {projectId: $p, itemId: $i, fieldId: $f,
+                  value: {singleSelectOptionId: $o}}) { projectV2Item { id } } }' >/dev/null
+            echo "$node -> $column"
+            set_issue_status "$node" "$column"
+          }
+
+          issue_status_for() {
+            case "$1" in
+              Idea) echo Backlog ;;
+              Spec) echo Todo ;;
+              Building) echo "In progress" ;;
+              Review) echo "In review" ;;
+              *) echo "" ;;
+            esac
+          }
+
+          set_issue_status() {
+            local node="$1" want cur sid info
+            want=$(issue_status_for "$2")
+            if [ -z "$want" ]; then return 0; fi
+            info=$(gh api graphql -f n="$node" -f o="${REPO%/*}" -f r="${REPO#*/}" -f query='
+              query($n: ID!, $o: String!, $r: String!) {
+                node(id: $n) { __typename ... on Issue { status { name } } }
+                repository(owner: $o, name: $r) { planningStatuses(first: 20) { nodes { id name } } }
+              }')
+            if [ "$(jq -r '.data.node.__typename' <<<"$info")" != "Issue" ]; then return 0; fi
+            cur=$(jq -r '.data.node.status.name // ""' <<<"$info")
+            if [ "$cur" = "Not planned" ] || [ "$cur" = "Duplicate" ] || [ "$cur" = "$want" ]; then return 0; fi
+            sid=$(jq -r --arg w "$want" '.data.repository.planningStatuses.nodes[] | select(.name == $w) | .id' <<<"$info")
+            if [ -z "$sid" ]; then echo "No issue status named $want"; return 0; fi
+            gh api graphql -f i="$node" -f s="$sid" -f query='
+              mutation($i: ID!, $s: ID!) { setIssueStatus(input: {issueId: $i, statusId: $s}) { clientMutationId } }' >/dev/null
+            echo "$node status -> $want"
+          }
+
+          if [ "$EVENT_NAME" != "workflow_dispatch" ]; then
+            column=$(column_for "$LABEL")
+            if [ -z "$column" ]; then echo "Label $LABEL has no matching column; nothing to do"; exit 0; fi
+            set_column "$NODE_ID" "$column"
+            exit 0
+          fi
+
+          # Manual run: every open issue and pull request.
+          stages="board:idea board:spec board:building board:review board:merged board:released"
+          count=0
+          for kind in issue pr; do
+            gh "$kind" list -R "$REPO" --state open --limit 1000 --json id,labels |
+              jq -c '.[]' | while read -r row; do
+                node=$(jq -r '.id' <<<"$row")
+                labels=$(jq -r '.labels[].name' <<<"$row")
+                chosen=""
+                for s in $stages; do
+                  if grep -qxF "$s" <<<"$labels"; then chosen="$s"; fi
+                done
+                if [ -n "$chosen" ]; then set_column "$node" "$(column_for "$chosen")"; fi
+              done
+          done
+          echo "Catch-up finished"

@@ -34,11 +34,13 @@ An issue is filed in the project's doc repo, then goes onto the board.
 ## 2. Spec
 
 See also [spec-automation.md](../github-projects/spec-automation.md), which
-records the GitHub Action trigger as planned.
+has the GitHub Action that does this.
 
-1. The doc session writes the spec. Label the issue `spec:todo` to ask for it.
+1. The doc session or the spec Action writes the spec. For the Action, the issue
+   needs `board:spec`, `spec:todo` and an assignee.
 2. The spec goes in `specs/issue_NNNN_<slug>.md` in the doc repo on `dev`.
-3. The session replies on the issue with a link and labels it `spec:written`.
+3. It replies on the issue with a link and labels it `spec:written`. Open
+   questions go in a `spec:questions` comment and label.
 4. The spec lists its open questions. The owner answers them all in one round.
 5. Then, one issue at a time: add a comment starting with `spec:answered`,
    update the spec, and add the `spec:answered` label.
@@ -51,10 +53,13 @@ records the GitHub Action trigger as planned.
   started on the doc repo with access to all the project's repos. An hourly
   routine inside it checks for issues in Spec and builds them until none are
   left.
-- The builder builds each Spec issue, one at a time, as one PR into `dev` on a
+- The builder builds only an issue labelled `spec:written` or `spec:answered`
+  whose spec file exists.
+- It builds those one at a time, as one PR into `dev` on a
   branch `feature/<date>-<feature>` off `dev`.
 - A feature keeps all its platforms (iOS, Android, desktop, web) on one branch.
   Never make one branch per platform.
+- Every PR body has a `Closes <owner>/<doc-repo>#<n>` line.
 - It replies on the issue with the repo, branch, commit links and PR link.
 - The builder merges nothing on its own.
 
@@ -68,7 +73,7 @@ Known limits, as reported:
 ## 4. Review
 
 - A cloud session builds the app (Flutter web), runs it with mock data and takes
-  screenshots at web and phone sizes (see [web.md](web.md)). It does this in the
+  screenshots at web, iPhone X and Galaxy A01 sizes (see [web.md](web.md)). It does this in the
   cloud only, never on the owner's own machines or servers.
 - Screenshots are kept on a branch in the doc repo and linked from the issue and
   the PR.
@@ -88,8 +93,8 @@ Merging is manual. Nothing merges automatically.
 3. Fix conflicts by keeping both sides. Note on each issue which issue it
    conflicted with.
 4. Delete no branches.
-5. Move the cards to Merged by setting the board's `Status` field. Changing a
-   label does not move a card.
+5. Set each issue's label to `board:merged`. Board sync moves the card (see
+   [setup.md](../github-projects/setup.md)).
 
 ## 6. Version
 
@@ -147,10 +152,7 @@ shared document, and every project follows it.
 
 ## Open points
 
-- How an issue gets from Spec to Building is still undecided, because moving a
-  card does not change its label and the reverse is also true.
-- Cloud sessions are reported unable to read user-owned boards, so which session
-  sets the `Status` field needs to be settled.
+- Dragging a card does not change its label, so move cards by label.
 - The version rule does not say what a release with only fixes gets. The
   methodology says patch.
 - Linked screenshots in a private repo may show only as links, not inline. This

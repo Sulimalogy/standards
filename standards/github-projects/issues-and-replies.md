@@ -8,9 +8,10 @@ The day-to-day rules for the GitHub project. The process they sit in is in
 - Columns: Idea → Spec → Building → Review → Merged → Released.
 - A `Version` field.
 - Each repo has `board:*` labels that mirror the columns.
-- A card moves only through its `Status` field. Changing a label does not move
-  it.
-- Set a card to Merged after the merge, and to Released after the release.
+- Move a card by changing its `board:*` label. Board sync sets the `Status`
+  field. Dragging a card does not change the label.
+- Label `board:merged` after the merge. Release board labels `board:released`
+  from the release tag.
 
 ## Issues
 
@@ -24,7 +25,8 @@ The day-to-day rules for the GitHub project. The process they sit in is in
 
 | When | What goes on the issue |
 | --- | --- |
-| Spec written | Only a reply linking to the spec file |
+| Spec written | A reply linking to the spec file |
+| Spec has open questions | A `spec:questions` comment listing them |
 | Owner answers open questions | A comment starting `spec:answered` |
 | Building | The builder's reply with repo, branch, commit and PR links |
 | Review | Screenshots, on the issue and the PR |
@@ -33,4 +35,5 @@ The day-to-day rules for the GitHub project. The process they sit in is in
 
 ## Spec labels
 
-`spec:todo` → `spec:written` → `spec:answered`
+`spec:todo` → `spec:written` → `spec:answered`, with `spec:questions` when the
+spec has open questions.

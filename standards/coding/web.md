@@ -7,8 +7,8 @@ Check at:
 | Size | Viewport |
 | --- | --- |
 | Desktop web | Desktop browser width |
-| Small phone | about 375 x 812 |
-| Small phone, short | about 360 x 720 |
+| iPhone X | about 375 x 812 |
+| Galaxy A01 (narrowest supported) | about 360 x 720 |
 
 ## Review screenshots
 

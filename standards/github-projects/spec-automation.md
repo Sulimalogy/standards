@@ -1,19 +1,18 @@
 # Spec automation (beeaitch)
 
-**Status: planned, not built yet.** This is how beeaitch intends to configure
-its doc repo.
+**Status: the workflow exists in the doc repo but has not yet been seen to write
+a spec.** Template: [write-spec.yml](templates/write-spec.yml).
 
 ## Trigger
 
-A GitHub Action in the doc repo runs Claude when an issue gets either label:
+A GitHub Action in the doc repo runs Claude only when an issue has all three:
 
-- `board:spec` (the card was moved to Spec)
-- `spec:todo` (write this spec)
+- the `board:spec` label
+- the `spec:todo` label
+- an assignee
 
-Issues already in Spec when the Action starts need a one-time kick.
-
-**Open point:** moving a card does not add a label by itself. Unless a session
-(or the person moving the card) adds `board:spec`, the Action will not run.
+It runs when the last of the three arrives. Dragging a card adds no label, so add
+`board:spec` by hand or through a session.
 
 ## Authentication
 
@@ -24,8 +23,8 @@ Issues already in Spec when the Action starts need a one-time kick.
 
 ## Workflow file
 
-- Commit it straight to the doc repo's `main` branch. GitHub runs issue label
-  triggers only from the default branch, so `main` must be the default.
+- Commit it straight to the doc repo's default branch (`dev` here). GitHub reads
+  issue triggers only from the default branch.
 - It is setup, not a feature, so it gets no feature branch.
 - Do not copy it into other repos for now.
 
@@ -41,5 +40,9 @@ Issues already in Spec when the Action starts need a one-time kick.
 
 - The issue gets one short reply linking to the spec file. No spec text goes in
   the issue.
+- If the spec has open questions, a second comment starting `spec:questions`
+  lists them and the issue gets that label.
+- When the repo owner comments `spec:answered ...`, the spec is updated.
+  Comment on one issue at a time.
 - Every commit names the date, the issue number and what changed.
 - `spec:todo` becomes `spec:written` when the spec is done.
