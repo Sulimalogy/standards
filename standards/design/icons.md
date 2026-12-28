@@ -1,6 +1,7 @@
 # Icon design
 
-Status: draft. Not yet agreed by the owner.
+Status: draft. The owner agreed the icon set and default style (outlined
+Material Icons) on 2026-12-28. The other rules are not yet agreed.
 
 ## Quick brief
 
@@ -113,9 +114,3 @@ Both apps already use Material Icons only. These are the gaps:
 - Outlined, plain and rounded versions of the same icon are mixed.
 - About twelve different icon sizes are in use, set by hand per screen.
 - No icon catalogue, so screens pick icons directly.
-
-## To decide
-
-- Outlined as the default. It is already the most used style.
-- Whether to move to Material Symbols, which has outlined versions of every
-  icon and adjustable weight.
