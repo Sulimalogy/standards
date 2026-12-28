@@ -8,6 +8,7 @@ The shared home for standards that apply across all projects.
 | --- | --- |
 | `standards/general/` | Standards that apply to all work |
 | `standards/coding/` | Coding standards |
+| `standards/design/` | Design standards |
 | `standards/projects/` | Where a single project differs from the shared standards |
 
 No standards have been written yet.
