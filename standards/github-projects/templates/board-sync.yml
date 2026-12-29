@@ -4,13 +4,14 @@ name: Board sync
 
 # Keeps the Status column of user project <owner> #<project-number> in step with the board:* labels.
 # - An issue or pull request gets a label starting with "board:": its card moves to the matching column
-#   (board:idea = Idea, board:spec = Spec, board:building = Building, board:review = Review,
+#   (board:idea = Idea, board:spec = Spec, board:building = Building, board:testing = Testing,
+#   board:review = Review,
 #   board:merged = Merged, board:staging = Staging,
 #   board:released = Released). The card is added to the project first if missing.
 # - Manual run (workflow_dispatch): goes through every open issue and pull request in this repository and
 #   sets its column from its current board:* label (the most advanced one if several).
 # For issues it also sets the issue's own status (the dropdown at the top of an issue):
-# Idea = Backlog, Spec = Todo, Building = In progress, Review = In review. Merged, Staging and Released are left
+# Idea = Backlog, Spec = Todo, Building and Testing = In progress, Review = In review. Merged, Staging and Released are left
 # alone for now, because the Done status closes the issue. "Not planned" and "Duplicate" are never changed.
 # The project and the Status option ids are read at run time. Needs the repository secret BOARD_TOKEN.
 # Note: GitHub reads issue-triggered workflows from the repository's default branch.
@@ -62,6 +63,7 @@ jobs:
               board:idea) echo Idea ;;
               board:spec) echo Spec ;;
               board:building) echo Building ;;
+              board:testing) echo Testing ;;
               board:review) echo Review ;;
               board:merged) echo Merged ;;
               board:staging) echo Staging ;;
@@ -89,7 +91,7 @@ jobs:
             case "$1" in
               Idea) echo Backlog ;;
               Spec) echo Todo ;;
-              Building) echo "In progress" ;;
+              Building|Testing) echo "In progress" ;;
               Review) echo "In review" ;;
               *) echo "" ;;
             esac
@@ -122,7 +124,7 @@ jobs:
           fi
 
           # Manual run: every open issue and pull request.
-          stages="board:idea board:spec board:building board:review board:merged board:staging board:released"
+          stages="board:idea board:spec board:building board:testing board:review board:merged board:staging board:released"
           count=0
           for kind in issue pr; do
             gh "$kind" list -R "$REPO" --state open --limit 1000 --json id,labels |

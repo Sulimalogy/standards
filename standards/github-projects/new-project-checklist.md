@@ -31,7 +31,7 @@ out too.
 ## Board
 
 - [ ] Create one private board named after the project.
-- [ ] `Status` columns: Idea → Spec → Building → Review → Merged → Staging → Released.
+- [ ] `Status` columns: Idea → Spec → Building → Testing → Review → Merged → Staging → Released (production).
 - [ ] Fields: Version (single select), Priority, dates, Platform, Area, Kind.
 - [ ] Link all the project's repos.
 
@@ -39,11 +39,11 @@ out too.
 
 - [ ] Create the labels in every repo (command below).
 - [ ] Add the repo secrets: see [tokens-and-secrets.md](tokens-and-secrets.md).
-- [ ] Install a workflow from [setup.md](setup.md) only if the owner asks, then
-      test it.
+- [ ] Put [board-sync.yml](templates/board-sync.yml) straight on each repo's
+      default branch, then test it. Other workflows are optional.
 
 ```bash
-for l in board:idea board:spec board:building board:review board:merged \
+for l in board:idea board:spec board:building board:testing board:review board:merged \
          board:staging board:released spec:todo spec:written spec:questions spec:answered \
          type:major type:minor type:patch; do
   gh label create "$l" -R <OWNER>/<REPO> || true

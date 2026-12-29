@@ -7,6 +7,8 @@ another session's merges.
 
 ## Merge
 
+Only work that has passed Testing and Review is merged.
+
 Merging is manual: the owner reviews, then merges or names the PRs to merge.
 Only those are merged.
 
@@ -43,7 +45,9 @@ number and let the owner confirm it.
 2. Set the issues to `board:staging` and move the cards to Staging.
 3. Check the release on staging. Fix problems on a feature branch, through `dev`.
 
-## Release
+## Release (production)
+
+The Released column means production.
 
 1. Bump the version on `dev` and promote it through `stage`.
 2. Merge `stage` into `main`.
@@ -54,8 +58,6 @@ number and let the owner confirm it.
 6. Builds and uploads run locally through SLM, with the project's own SLM
    project and keys.
 7. iOS goes to TestFlight, internal only. Android goes to Play internal testing.
-8. macOS never goes to the App Store. Build it, then install or update it
-   locally.
 
 ## Release board
 

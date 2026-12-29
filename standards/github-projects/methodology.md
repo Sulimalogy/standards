@@ -10,17 +10,19 @@ This method applies to every project.
 
 ## Status columns
 
-Nothing moves on its own.
+A person or session moves a card by changing its label, and board sync then
+updates the board.
 
 | Column | How a card gets there |
 | --- | --- |
 | Idea | The owner files it |
 | Spec | The owner moves it when it is ready to be specified |
 | Building | The doc session writes the spec, then moves it |
-| Review | Build sessions move it |
+| Testing | Build sessions move it once the build is done |
+| Review | It moves here after testing passes |
 | Merged | The owner merges, then it moves here |
 | Staging | `dev` is promoted to `stage` on the owner's word |
-| Released | `stage` is released to `main` |
+| Released (production) | `stage` is released to `main` |
 
 ## Versions
 
@@ -66,7 +68,8 @@ A feature branch is merged only when clean. Fixes stay on its branch.
 
 ## Automation
 
-No GitHub Actions for board moves. Sessions update cards and labels directly.
+Sessions change `board:*` labels. The [board-sync](templates/board-sync.yml)
+workflow moves the cards, using a board access token stored as a repo secret.
 
 ## Project bot
 

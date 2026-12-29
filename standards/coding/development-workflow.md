@@ -5,8 +5,8 @@ The full process from idea to release, for every project to follow. Replace
 [methodology.md](../github-projects/methodology.md). Where that file differs
 from this one, follow the methodology, which holds Jiwar's own rules.
 
-Columns: Idea → Spec → Building → Review → Merged → Staging → Released, plus a `Version`
-field.
+Columns: Idea → Spec → Building → Testing → Review → Merged → Staging → Released (production),
+plus a `Version` field.
 `board:*` labels on every repo mirror the columns.
 
 Starting a project? Follow
@@ -35,10 +35,11 @@ Starting a project? Follow
 | 1. Idea | An issue is filed in the doc repo, then goes onto the board | [issues-and-replies.md](../github-projects/issues-and-replies.md) |
 | 2. Spec | The spec is written and open questions are answered | [spec-and-build-flow.md](../github-projects/spec-and-build-flow.md) |
 | 3. Building | The builder makes one PR per issue | [spec-and-build-flow.md](../github-projects/spec-and-build-flow.md) |
-| 4. Review | Screenshots and notes go on the issue, which stays open until fixed | [spec-and-build-flow.md](../github-projects/spec-and-build-flow.md), [web.md](web.md) |
-| 5. Merge | Only the PRs the owner names, built and tested after each | [merge-and-release.md](../github-projects/merge-and-release.md) |
-| 6. Staging | `dev` is promoted to `stage` and checked | [merge-and-release.md](../github-projects/merge-and-release.md) |
-| 7. Release | Version, tag and only the uploads asked for | [merge-and-release.md](../github-projects/merge-and-release.md) |
+| 4. Testing | The build is tested on its own, before review and merge | [spec-and-build-flow.md](../github-projects/spec-and-build-flow.md), [web.md](web.md) |
+| 5. Review | Screenshots and notes go on the issue, which stays open until fixed | [spec-and-build-flow.md](../github-projects/spec-and-build-flow.md), [web.md](web.md) |
+| 6. Merge | Only the PRs the owner names, built and tested after each | [merge-and-release.md](../github-projects/merge-and-release.md) |
+| 7. Staging | `dev` is promoted to `stage` and checked | [merge-and-release.md](../github-projects/merge-and-release.md) |
+| 8. Release (production) | Version, tag and only the uploads asked for | [merge-and-release.md](../github-projects/merge-and-release.md) |
 
 ## Where things run
 

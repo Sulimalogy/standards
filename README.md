@@ -23,7 +23,7 @@ For Jiwar, read in order:
 6. [Merge and release](standards/github-projects/merge-and-release.md)
 7. [Labels and board](standards/github-projects/labels-and-board-sync.md)
 8. [Tokens and secrets](standards/github-projects/tokens-and-secrets.md)
-9. [Board setup and optional workflow templates](standards/github-projects/setup.md)
+9. [Board setup and workflow templates](standards/github-projects/setup.md)
 
 Also: [web and responsive screens](standards/coding/web.md) and
 [issues and replies](standards/github-projects/issues-and-replies.md). Most of these were copied from

@@ -26,7 +26,7 @@
 - Build only issues with `spec:written` or `spec:answered` **and** a spec file.
   Skip `spec:questions` without `spec:answered`.
 - One feature is one branch, `feature/<YYYY-MM-DD>-<name>` off `dev`, with all
-  platforms (iOS, Android, web, desktop) on it.
+  platforms (web, iOS, Android) on it.
 - Branches are for code features and adjustments. Workflow, automation and
   structure changes go straight to `dev`. Config that works only from the
   default branch goes straight to the default branch.
@@ -40,6 +40,16 @@ Known limits, as reported:
 - A scheduled fresh session has no working GitHub key, so the builder must be a
   session started with a repo picked.
 - Cloud sessions cannot read user-owned boards, so the builder goes by labels.
+
+## Testing
+
+Testing is its own column, separate from Building and Merged, because the app is
+already in production.
+
+- When the build is done, set `board:testing`.
+- Build the app and run the tests in the cloud, with mock data.
+- Only work that passes moves to `board:review`. Fixes stay on the feature
+  branch.
 
 ## Screenshots on every PR
 

@@ -24,8 +24,8 @@
 
 ## Sessions and servers
 
-- Builds are run by cloud sessions. Do not propose GitHub Actions for builds or
-  board moves.
+- Builds are run by cloud sessions. Do not propose GitHub Actions for builds.
+  The board workflow is fine.
 - Each project has its own sessions. Never route project work through unrelated
   machine-management sessions. Tag every session with its project.
 - On shared servers, never stop or break a production app. A project controls

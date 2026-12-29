@@ -10,14 +10,15 @@ Replace `<owner>`, `<project>` and `<project-number>` throughout.
 One private project per product, with all its repos linked. Jiwar's is named
 `Jiwar`, number 1.
 
-- `Status` options: Idea, Spec, Building, Review, Merged, Staging, Released.
+- `Status` options: Idea, Spec, Building, Testing, Review, Merged, Staging,
+  Released. Released means production; put that in the column's description.
 - Other fields: Version, Priority, dates, Platform, Area, Kind.
 
 ## 2. Labels on every repo
 
 | Group | Labels |
 | --- | --- |
-| Column | `board:idea`, `board:spec`, `board:building`, `board:review`, `board:merged`, `board:staging`, `board:released` |
+| Column | `board:idea`, `board:spec`, `board:building`, `board:testing`, `board:review`, `board:merged`, `board:staging`, `board:released` |
 | Spec | `spec:todo`, `spec:written`, `spec:questions`, `spec:answered` |
 | Type and size | `type:major`, `type:minor`, `type:patch` |
 | Topic | As needed, for example `api`, `database`, `testing`, `docs` |
@@ -28,8 +29,9 @@ See [tokens-and-secrets.md](tokens-and-secrets.md).
 
 ## 4. Workflows
 
-Optional. Jiwar moves cards without GitHub Actions, so do not install board sync
-unless the owner changes that rule. The status column below is from beeaitch.
+Install board sync in each repo whose labels move cards. The other two are
+optional. The status column below is from beeaitch, before Testing and Staging
+were added.
 
 | Template | Goes in | Seen working |
 | --- | --- | --- |
