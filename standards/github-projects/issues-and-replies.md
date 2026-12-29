@@ -5,13 +5,7 @@ The day-to-day rules for the GitHub project. The process they sit in is in
 
 ## Board
 
-- Columns: Idea → Spec → Building → Review → Merged → Released.
-- A `Version` field.
-- Each repo has `board:*` labels that mirror the columns.
-- Move a card by changing its `board:*` label. Board sync sets the `Status`
-  field. Dragging a card does not change the label.
-- Label `board:merged` after the merge. Release board labels `board:released`
-  from the release tag.
+See [labels-and-board-sync.md](labels-and-board-sync.md).
 
 ## Issues
 

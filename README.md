@@ -13,14 +13,22 @@ The shared home for standards that apply across all projects.
 
 ## Start here
 
-To copy the development workflow, read in order:
+For a new project, read in order:
 
-1. [Development process](standards/coding/development-workflow.md), idea to release
-2. [Web and responsive standard](standards/coding/web.md)
-3. [Board setup and workflow templates](standards/github-projects/setup.md)
-4. [GitHub Projects methodology](standards/github-projects/methodology.md)
-5. [Spec automation](standards/github-projects/spec-automation.md)
-6. [Board, issues and replies](standards/github-projects/issues-and-replies.md)
+1. [New project checklist](standards/github-projects/new-project-checklist.md)
+2. [Working with the owner](standards/github-projects/working-with-the-owner.md)
+3. [Development process](standards/coding/development-workflow.md), idea to release
+4. [Spec and build flow](standards/github-projects/spec-and-build-flow.md)
+5. [Merge and release](standards/github-projects/merge-and-release.md)
+6. [Labels and board sync](standards/github-projects/labels-and-board-sync.md)
+7. [Tokens and secrets](standards/github-projects/tokens-and-secrets.md)
+8. [Board setup and workflow templates](standards/github-projects/setup.md)
+
+Also: [web and responsive screens](standards/coding/web.md),
+[issues and replies](standards/github-projects/issues-and-replies.md),
+[spec automation](standards/github-projects/spec-automation.md) and the
+[Jiwar methodology](standards/github-projects/methodology.md). Where the methodology differs from the
+files above, follow the files above.
 
 ## Using these from another session
 
