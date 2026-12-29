@@ -19,7 +19,8 @@ Nothing moves on its own.
 | Building | The doc session writes the spec, then moves it |
 | Review | Build sessions move it |
 | Merged | The owner merges, then it moves here |
-| Released | A release, dev → stage → main |
+| Staging | `dev` is promoted to `stage` on the owner's word |
+| Released | `stage` is released to `main` |
 
 ## Versions
 
@@ -32,7 +33,8 @@ Nothing moves on its own.
 
 Every repo has these.
 
-- `board:idea` through `board:released` mirror the columns. Moving a card changes
+- `board:idea` through `board:released`, including `board:staging`, mirror the
+  columns. Moving a card changes
   its label, so sessions without board access can filter by label.
 - `type:major`, `type:minor`, `type:patch` go on every issue in every column.
   The doc session labels new specs.
