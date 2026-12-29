@@ -39,25 +39,35 @@ From what is in Merged: any major means a major release, otherwise any minor
 means minor, otherwise patch. The build number goes up by one. Propose the
 number and let the owner confirm it.
 
-## Staging
+## Staging (store test tracks)
+
+Staging means Google Play internal testing and TestFlight.
 
 1. On the owner's word, promote `dev` to `stage`.
-2. Set the issues to `board:staging` and move the cards to Staging.
-3. Check the release on staging. Fix problems on a feature branch, through `dev`.
+2. When the owner asks for the upload, send the build from `stage` to Play
+   internal testing and TestFlight (internal only).
+3. Set the issues to `board:staging`.
+4. Check the release on staging. Fix problems on a feature branch, through `dev`.
 
 ## Release (production)
 
-The Released column means production.
+The Released column means production: the production stores.
 
 1. Bump the version on `dev` and promote it through `stage`.
 2. Merge `stage` into `main`.
 3. Tag `v<version>+<build>` on `main`.
-4. Set the issues to `board:released` and move the cards to Released.
-5. Upload to a store **only** when the owner asks for that upload, once per
-   store per release. Bundle work into few uploads to stay within store limits.
-6. Builds and uploads run locally through SLM, with the project's own SLM
-   project and keys.
-7. iOS goes to TestFlight, internal only. Android goes to Play internal testing.
+4. When the owner asks for the upload, release to Google Play production.
+5. **Do not release to the Apple App Store.** Jiwar has no App Store production
+   yet, so iOS stays on TestFlight for now.
+6. Set the issues to `board:released`.
+
+## Uploads
+
+- Upload **only** when the owner asks for that upload.
+- Upload once per store and track per release. Bundle work into few uploads to
+  stay within store limits.
+- Builds and uploads run locally through SLM, with the project's own SLM project
+  and keys.
 
 ## Release board
 

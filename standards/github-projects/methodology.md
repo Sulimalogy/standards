@@ -21,8 +21,8 @@ updates the board.
 | Testing | Build sessions move it once the build is done |
 | Review | It moves here after testing passes |
 | Merged | The owner merges, then it moves here |
-| Staging | `dev` is promoted to `stage` on the owner's word |
-| Released (production) | `stage` is released to `main` |
+| Staging | `dev` is promoted to `stage` on the owner's word. Store test tracks: Play internal testing and TestFlight |
+| Released (production) | `stage` is released to `main`, and to the production stores. No App Store production yet, so iOS stays on TestFlight |
 
 ## Versions
 

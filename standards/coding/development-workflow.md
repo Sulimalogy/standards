@@ -38,8 +38,8 @@ Starting a project? Follow
 | 4. Testing | The build is tested on its own, before review and merge | [spec-and-build-flow.md](../github-projects/spec-and-build-flow.md), [web.md](web.md) |
 | 5. Review | Screenshots and notes go on the issue, which stays open until fixed | [spec-and-build-flow.md](../github-projects/spec-and-build-flow.md), [web.md](web.md) |
 | 6. Merge | Only the PRs the owner names, built and tested after each | [merge-and-release.md](../github-projects/merge-and-release.md) |
-| 7. Staging | `dev` is promoted to `stage` and checked | [merge-and-release.md](../github-projects/merge-and-release.md) |
-| 8. Release (production) | Version, tag and only the uploads asked for | [merge-and-release.md](../github-projects/merge-and-release.md) |
+| 7. Staging | `dev` is promoted to `stage` and checked on Play internal testing and TestFlight | [merge-and-release.md](../github-projects/merge-and-release.md) |
+| 8. Release (production) | Version, tag and production stores (not the App Store yet), only the uploads asked for | [merge-and-release.md](../github-projects/merge-and-release.md) |
 
 ## Where things run
 
