@@ -59,6 +59,8 @@ shared document, and every project follows it.
 
 ## Hard rules
 
+- **Never break web, phone or desktop.** Every change has to work on all three.
+  This applies to every builder and every process.
 - Project repos are private.
 - Build files never go in a repo.
 - No GitHub Actions for builds. Cloud sessions do the development work; release

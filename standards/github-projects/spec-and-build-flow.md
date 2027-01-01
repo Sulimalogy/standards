@@ -25,6 +25,8 @@ issue, `cancel-in-progress: false`).
 
 ## Build
 
+- **Never break web, phone or desktop.** Check that each change works on all
+  three before opening the PR.
 - A cloud session on an hourly routine, one item at a time until none are left.
   Never on the owner's local machines: those are for production, and tests run
   in the cloud.
